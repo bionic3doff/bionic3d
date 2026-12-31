@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bionic 3D Design • Créations 3D sur mesure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: '#faf9f6',
+                        taupe: {
+                            DEFAULT: '#9e8e78',
+                            light: '#e8e2d8',
+                            dark: '#7d6f5d',
+                        },
+                        charcoal: '#1c1917',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animation douce pour les cartes de la galerie */
+        .gallery-item {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .gallery-item.hidden-item {
+            display: none;
+        }
+        /* Ombre subtile style papier/atelier */
+        .soft-shadow {
+            box-shadow: 0 10px 30px -10px rgba(28, 25, 23, 0.08);
+        }
+        .soft-shadow-hover:hover {
+            box-shadow: 0 16px 36px -12px rgba(28, 25, 23, 0.14);
+        }
+    </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-taupe selection:text-white">
+
+    <!-- Conteneur principal mobile-first centré -->
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
+
+        <!-- 1. En-tête / Hero (Style profil créateur Instagram) -->
+        <header class="pt-10 pb-8 sm:pt-14 sm:pb-12 text-center">
+            <!-- Badge typographique minimaliste B3D -->
+            <div class="relative inline-flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-charcoal text-cream soft-shadow mb-5 border-4 border-white ring-1 ring-taupe/30">
+                <div class="flex flex-col items-center leading-none">
+                    <svg class="w-6 h-6 text-taupe mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+                        <path d="M12 12l8-4.5"/>
+                        <path d="M12 12v9"/>
+                        <path d="M12 12L4 7.5"/>
+                    </svg>
+                    <span class="font-bold tracking-widest text-sm">B3D</span>
+                </div>
+                <!-- Pastille vérifiée / artisanat -->
+                <span class="absolute bottom-1 right-1 flex h-6 w-6 items-center justify-center rounded-full bg-taupe text-white ring-2 ring-cream" title="Atelier 3D sur mesure">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </span>
+            </div>
+
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-taupe-light/60 text-taupe-dark text-xs font-medium mb-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-taupe"></span>
+                @bionic.3d.desing
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-charcoal mb-3">
+                Bionic 3D Design
+            </h1>
+
+            <p class="text-stone-600 text-sm sm:text-base max-w-lg mx-auto leading-relaxed mb-7">
+                Créations 3D sur mesure • Cadres de naissance, porte-clés &amp; objets personnalisés pour pros et particuliers.
+            </p>
+
+            <!-- Boutons d'action rapides -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
+                <a href="https://www.instagram.com/bionic.3d.desing?dmpr=ZXJqeHFoemxxbHR1" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-charcoal text-cream font-medium text-sm hover:bg-stone-800 active:scale-[0.98] transition soft-shadow">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    Commander sur Instagram (DM)
+                </a>
+                <a href="#creations"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white text-charcoal border border-taupe/30 font-medium text-sm hover:bg-taupe-light/40 active:scale-[0.98] transition">
+                    Voir les créations
+                    <svg class="w-4 h-4 text-taupe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <polyline points="19 12 12 19 5 12"></polyline>
+                    </svg>
+                </a>
+            </div>
+        </header>
+
+        <!-- 2. Section Catégories / Services (3 cartes claires) -->
+        <section class="py-8" aria-labelledby="services-title">
+            <h2 id="services-title" class="text-xs font-semibold uppercase tracking-widest text-taupe-dark text-center mb-6">
+                Nos savoir-faire
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- Service 1 : Cadres de Naissance -->
+                <div class="bg-white rounded-3xl p-5 border border-stone-200/70 soft-shadow flex flex-col">
+                    <div class="w-11 h-11 rounded-2xl bg-taupe-light/60 text-taupe-dark flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-base text-charcoal mb-1.5">Cadres de Naissance 3D</h3>
+                    <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
+                        Plaques personnalisées avec prénom, date, heure, poids, taille et emplacement photo (modèle nuages, lune &amp; étoiles).
+                    </p>
+                </div>
+
+                <!-- Service 2 : Porte-clés Personnalisés -->
+                <div class="bg-white rounded-3xl p-5 border border-stone-200/70 soft-shadow flex flex-col">
+                    <div class="w-11 h-11 rounded-2xl bg-taupe-light/60 text-taupe-dark flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="7.5" cy="15.5" r="5.5"/>
+                            <path d="m21 2-9.6 9.6"/>
+                            <path d="m15.5 7.5 3 3L22 7l-3-3"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-base text-charcoal mb-1.5">Porte-clés Personnalisés</h3>
+                    <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
+                        En série pour commerces et associations ou à l'unité, imprimés en relief fidèlement à votre logo et vos couleurs.
+                    </p>
+                </div>
+
+                <!-- Service 3 : Supports & Goodies Pros -->
+                <div class="bg-white rounded-3xl p-5 border border-stone-200/70 soft-shadow flex flex-col">
+                    <div class="w-11 h-11 rounded-2xl bg-taupe-light/60 text-taupe-dark flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-base text-charcoal mb-1.5">Supports &amp; Goodies Pros</h3>
+                    <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
+                        Porte-cartes de visite, présentoirs et objets publicitaires en relief 3D pour booster votre image de marque.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Galerie des Réalisations avec filtres -->
+        <section id="creations" class="py-8 scroll-mt-4" aria-labelledby="gallery-title">
+            <div class="text-center mb-6">
+                <h2 id="gallery-title" class="text-xs font-semibold uppercase tracking-widest text-taupe-dark mb-2">
+                    Galerie
+                </h2>
+                <p class="font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+                    Nos dernières réalisations
+                </p>
+            </div>
+
+            <!-- Boutons de filtre -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-6" role="tablist" aria-label="Filtrer les réalisations">
+                <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-charcoal text-cream">
+                    Tout
+                </button>
+                <button type="button" data-filter="naissance" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-white text-stone-600 border border-stone-200 hover:border-taupe">
+                    Naissance
+                </button>
+                <button type="button" data-filter="porte-cles" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-white text-stone-600 border border-stone-200 hover:border-taupe">
+                    Porte-clés
+                </button>
+                <button type="button" data-filter="pros" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-white text-stone-600 border border-stone-200 hover:border-taupe">
+                    Pro
+                </button>
+            </div>
+
+            <!-- Grille de réalisations -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                <!-- Réalisation 1 : Cadre de naissance "Edis" -->
+                <article class="gallery-item bg-white rounded-3xl overflow-hidden border border-stone-200/70 soft-shadow soft-shadow-hover flex flex-col" data-category="naissance">
+                    <!-- Conteneur photo : affiche edis.jpg si présent, sinon bascule proprement sur le SVG -->
+                    <div class="relative aspect-[4/4.3] bg-gradient-to-b from-amber-50 to-stone-100 flex items-center justify-center overflow-hidden group">
+                        <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur text-[10px] font-semibold uppercase tracking-wider text-taupe-dark shadow-sm">
+                            Naissance
+                        </span>
+
+                        <!-- Bouton discret pour importer une vraie photo depuis son appareil -->
+                        <label class="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-charcoal/80 hover:bg-charcoal text-cream text-[11px] font-medium backdrop-blur cursor-pointer transition shadow-md active:scale-95">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                <circle cx="12" cy="13" r="4"></circle>
+                            </svg>
+                            Changer la photo
+                            <input type="file" accept="image/*" class="hidden photo-upload-input" data-target="img-edis" data-fallback="svg-edis">
+                        </label>
+
+                        <!-- Balise img pré-configurée pour edis.jpg -->
+                        <img id="img-edis" src="edis.jpg" alt="Cadre de naissance Edis imprimé en 3D"
+                             class="absolute inset-0 w-full h-full object-cover z-10"
+                             onerror="this.classList.add('hidden'); document.getElementById('svg-edis').classList.remove('hidden');">
+
+                        <!-- Fallback SVG affiché automatiquement si edis.jpg est absent -->
+                        <div id="svg-edis" class="hidden w-full h-full flex items-center justify-center p-4">
+                            <svg viewBox="0 0 260 280" class="w-full h-full max-w-[220px] drop-shadow-md" aria-label="Illustration du cadre de naissance Edis">
+                                <!-- Socle -->
+                                <rect x="25" y="246" width="210" height="18" rx="6" fill="#ffffff" stroke="#e5e0d8" stroke-width="2"/>
+                                <!-- Plaque blanche arrondie -->
+                                <path d="M40 248 L40 70 Q40 28 82 28 L178 28 Q220 28 220 70 L220 248 Z" fill="#ffffff" stroke="#e5e0d8" stroke-width="2"/>
+                                <!-- Nuages taupe -->
+                                <path d="M68 88 Q68 74 82 74 Q88 64 100 68 Q112 68 114 82 Q122 83 122 92 Q122 100 112 100 L76 100 Q68 100 68 88 Z" fill="#9e8e78"/>
+                                <path d="M150 76 Q150 65 162 65 Q167 57 177 60 Q186 60 188 71 Q194 72 194 79 Q194 86 186 86 L156 86 Q150 86 150 76 Z" fill="#9e8e78"/>
+                                <!-- Lune -->
+                                <path d="M135 45 A14 14 0 1 0 135 73 A11 11 0 1 1 135 45 Z" fill="#9e8e78"/>
+                                <!-- Étoiles & points -->
+                                <circle cx="62" cy="58" r="2.2" fill="#9e8e78"/>
+                                <circle cx="198" cy="52" r="2.2" fill="#9e8e78"/>
+                                <circle cx="132" cy="96" r="2.2" fill="#9e8e78"/>
+                                <circle cx="168" cy="102" r="2" fill="#9e8e78"/>
+                                <!-- Prénom Edis -->
+                                <text x="130" y="136" text-anchor="middle" font-family="Playfair Display, serif" font-weight="600" font-size="38" fill="#9e8e78" letter-spacing="2">Edis</text>
+                                <!-- Infos naissance -->
+                                <g fill="#7d6f5d" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">
+                                    <text x="64" y="168">📅 16.11.26</text>
+                                    <text x="64" y="191">🕒 03:58</text>
+                                    <text x="64" y="214">⚖️ 3890 g</text>
+                                    <text x="64" y="236">📏 53 cm</text>
+                                </g>
+                                <!-- Cadre Foto 51x76mm -->
+                                <path d="M142 156 L142 236 L204 236 L204 156" fill="none" stroke="#9e8e78" stroke-width="5" stroke-linecap="square" stroke-linejoin="round"/>
+                                <text x="173" y="192" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#d1cbc0" font-weight="500">Foto</text>
+                                <text x="173" y="206" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#d1cbc0">51×76mm</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h3 class="font-semibold text-charcoal text-sm sm:text-base mb-1">Cadre de naissance "Edis"</h3>
+                        <p class="text-stone-500 text-xs leading-relaxed mb-3 flex-1">
+                            Blanc &amp; taupe, motifs lune, nuages et étoiles. Emplacement photo 51×76 mm.
+                        </p>
+                        <div class="text-[11px] font-medium text-taupe-dark bg-taupe-light/40 rounded-xl px-3 py-1.5 inline-block self-start">
+                            16.11.26 • 03:58 • 3890 g • 53 cm
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Réalisation 2 : Porte-clés "Épicerie Cakir" -->
+                <article class="gallery-item bg-white rounded-3xl overflow-hidden border border-stone-200/70 soft-shadow soft-shadow-hover flex flex-col" data-category="porte-cles">
+                    <!-- Conteneur photo : affiche cakir.jpg si présent, sinon bascule proprement sur le SVG -->
+                    <div class="relative aspect-[4/4.3] bg-gradient-to-br from-stone-700 via-stone-600 to-stone-800 flex items-center justify-center overflow-hidden group">
+                        <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur text-[10px] font-semibold uppercase tracking-wider text-charcoal shadow-sm">
+                            Porte-clés
+                        </span>
+
+                        <!-- Bouton discret pour importer une vraie photo depuis son appareil -->
+                        <label class="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-charcoal/80 hover:bg-charcoal text-cream text-[11px] font-medium backdrop-blur cursor-pointer transition shadow-md active:scale-95">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                <circle cx="12" cy="13" r="4"></circle>
+                            </svg>
+                            Changer la photo
+                            <input type="file" accept="image/*" class="hidden photo-upload-input" data-target="img-cakir" data-fallback="svg-cakir">
+                        </label>
+
+                        <!-- Balise img pré-configurée pour cakir.jpg -->
+                        <img id="img-cakir" src="cakir.jpg" alt="Porte-clés personnalisés Épicerie Cakir"
+                             class="absolute inset-0 w-full h-full object-cover z-10"
+                             onerror="this.classList.add('hidden'); document.getElementById('svg-cakir').classList.remove('hidden');">
+
+                        <!-- Fallback SVG affiché automatiquement si cakir.jpg est absent -->
+                        <div id="svg-cakir" class="hidden w-full h-full flex items-center justify-center p-4">
+                            <svg viewBox="0 0 260 280" class="w-full h-full max-w-[220px]" aria-label="Illustration des porte-clés Épicerie Cakir">
+                                <!-- Texture plateau PEI doré/texturé -->
+                                <rect x="12" y="16" width="236" height="248" rx="14" fill="#9a8764" opacity="0.28"/>
+                                <!-- Lignes de grille -->
+                                <g stroke="#d6c5a3" stroke-opacity="0.18" stroke-width="1">
+                                    <line x1="12" y1="65" x2="248" y2="65"/>
+                                    <line x1="12" y1="125" x2="248" y2="125"/>
+                                    <line x1="12" y1="185" x2="248" y2="185"/>
+                                </g>
+                                <!-- 3 porte-clés en série -->
+                                <g transform="translate(26, 40) rotate(-3)">
+                                    <path d="M22 25 L36 12 Q80 0 132 12 L152 25 Q162 40 152 55 L132 68 Q80 80 36 68 L22 55 Q12 40 22 25 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+                                    <circle cx="24" cy="40" r="4" fill="#44403c"/>
+                                    <text x="86" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#22a5b4">ÉPICERIE</text>
+                                    <text x="76" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="13" fill="#2563eb">CAKIR</text>
+                                    <circle cx="122" cy="48" r="5" fill="#22a54b"/>
+                                    <circle cx="133" cy="50" r="5" fill="#22a54b"/>
+                                </g>
+                                <g transform="translate(66, 114) rotate(2)">
+                                    <path d="M22 25 L36 12 Q80 0 132 12 L152 25 Q162 40 152 55 L132 68 Q80 80 36 68 L22 55 Q12 40 22 25 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+                                    <circle cx="24" cy="40" r="4" fill="#44403c"/>
+                                    <text x="86" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#22a54b">ÉPICERIE</text>
+                                    <text x="76" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="13" fill="#2563eb">CAKIR</text>
+                                    <circle cx="122" cy="48" r="5" fill="#22a54b"/>
+                                    <circle cx="133" cy="50" r="5" fill="#22a54b"/>
+                                </g>
+                                <g transform="translate(28, 184) rotate(-2)">
+                                    <path d="M22 25 L36 12 Q80 0 132 12 L152 25 Q162 40 152 55 L132 68 Q80 80 36 68 L22 55 Q12 40 22 25 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+                                    <circle cx="24" cy="40" r="4" fill="#44403c"/>
+                                    <text x="86" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#22a54b">ÉPICERIE</text>
+                                    <text x="76" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="13" fill="#2563eb">CAKIR</text>
+                                    <circle cx="122" cy="48" r="5" fill="#22a54b"/>
+                                    <circle cx="133" cy="50" r="5" fill="#22a54b"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h3 class="font-semibold text-charcoal text-sm sm:text-base mb-1">Porte-clés "Épicerie Cakir"</h3>
+                        <p class="text-stone-500 text-xs leading-relaxed mb-3 flex-1">
+                            Production en série multi-couleurs (blanc, vert &amp; bleu) directement sur plateau d'impression 3D.
+                        </p>
+                        <div class="text-[11px] font-medium text-charcoal bg-stone-100 rounded-xl px-3 py-1.5 inline-block self-start">
+                            Impression multi-couleurs • Série
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Réalisation 3 : Set pro "RG – Renaissance Gourmande" -->
+                <article class="gallery-item bg-white rounded-3xl overflow-hidden border border-stone-200/70 soft-shadow soft-shadow-hover flex flex-col" data-category="pros">
+                    <!-- Conteneur photo : affiche rg.jpg si présent, sinon bascule proprement sur le SVG -->
+                    <div class="relative aspect-[4/4.3] bg-gradient-to-b from-stone-100 to-stone-200/70 flex items-center justify-center overflow-hidden group">
+                        <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur text-[10px] font-semibold uppercase tracking-wider text-charcoal shadow-sm">
+                            Pro
+                        </span>
+
+                        <!-- Bouton discret pour importer une vraie photo depuis son appareil -->
+                        <label class="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-charcoal/80 hover:bg-charcoal text-cream text-[11px] font-medium backdrop-blur cursor-pointer transition shadow-md active:scale-95">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                <circle cx="12" cy="13" r="4"></circle>
+                            </svg>
+                            Changer la photo
+                            <input type="file" accept="image/*" class="hidden photo-upload-input" data-target="img-rg" data-fallback="svg-rg">
+                        </label>
+
+                        <!-- Balise img pré-configurée pour rg.jpg -->
+                        <img id="img-rg" src="rg.jpg" alt="Set pro RG Renaissance Gourmande"
+                             class="absolute inset-0 w-full h-full object-cover z-10"
+                             onerror="this.classList.add('hidden'); document.getElementById('svg-rg').classList.remove('hidden');">
+
+                        <!-- Fallback SVG affiché automatiquement si rg.jpg est absent -->
+                        <div id="svg-rg" class="hidden w-full h-full flex items-center justify-center p-4">
+                            <svg viewBox="0 0 260 280" class="w-full h-full max-w-[220px] drop-shadow-md" aria-label="Illustration du set pro RG Renaissance Gourmande">
+                                <!-- Porte-cartes de visite 3D -->
+                                <g transform="translate(26, 26)">
+                                    <!-- Bac arrière -->
+                                    <path d="M22 10 L186 10 Q196 10 196 20 L196 86 L12 86 L12 20 Q12 10 22 10 Z" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="2"/>
+                                    <!-- Découpe avant -->
+                                    <path d="M12 34 L50 34 Q58 34 58 42 L58 64 L150 64 L150 42 Q150 34 158 34 L196 34 L196 86 L12 86 Z" fill="#ffffff" stroke="#e7e5e4" stroke-width="1.5"/>
+                                    <!-- Socle incliné RG -->
+                                    <path d="M12 86 L196 86 L204 128 Q204 134 196 134 L12 134 Q4 134 4 128 Z" fill="#fafaf9" stroke="#e7e5e4" stroke-width="2"/>
+                                    <line x1="22" y1="104" x2="64" y2="104" stroke="#1c1917" stroke-width="3.5" stroke-linecap="round"/>
+                                    <text x="104" y="110" text-anchor="middle" font-family="Playfair Display, serif" font-weight="600" font-size="22" fill="#1c1917">RG</text>
+                                    <line x1="144" y1="104" x2="186" y2="104" stroke="#1c1917" stroke-width="3.5" stroke-linecap="round"/>
+                                    <text x="104" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="9.5" fill="#1c1917" letter-spacing="0.4">RENAISSANCE GOURMANDE</text>
+                                </g>
+                                <!-- Anneau porte-clés -->
+                                <circle cx="54" cy="196" r="14" fill="none" stroke="#a8a29e" stroke-width="4"/>
+                                <!-- Porte-clés RG assorti -->
+                                <g transform="translate(66, 178) rotate(18)">
+                                    <rect x="0" y="0" width="128" height="72" rx="10" fill="#ffffff" stroke="#1c1917" stroke-width="4.5"/>
+                                    <text x="64" y="28" text-anchor="middle" font-family="Playfair Display, serif" font-weight="600" font-size="24" fill="#1c1917">RG</text>
+                                    <text x="64" y="46" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" fill="#1c1917">RENAISSANCE</text>
+                                    <text x="64" y="60" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="9.5" fill="#1c1917">— GOURMANDE —</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h3 class="font-semibold text-charcoal text-sm sm:text-base mb-1">Set pro "RG – Renaissance Gourmande"</h3>
+                        <p class="text-stone-500 text-xs leading-relaxed mb-3 flex-1">
+                            Porte-cartes de visite sur mesure et porte-clés assorti en relief noir &amp; blanc.
+                        </p>
+                        <div class="text-[11px] font-medium text-charcoal bg-stone-100 rounded-xl px-3 py-1.5 inline-block self-start">
+                            Porte-cartes + Porte-clés assorti
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <p class="text-center text-[11px] text-stone-400 mt-4">
+                Pour la mise en ligne : placez vos 3 photos (<code class="bg-stone-200/70 px-1 py-0.5 rounded">edis.jpg</code>, <code class="bg-stone-200/70 px-1 py-0.5 rounded">cakir.jpg</code>, <code class="bg-stone-200/70 px-1 py-0.5 rounded">rg.jpg</code>) dans le même dossier que ce fichier.
+            </p>
+        </section>
+
+        <!-- 4. Comment commander (3 étapes simples) -->
+        <section class="py-8" aria-labelledby="steps-title">
+            <div class="bg-white rounded-[2rem] p-6 sm:p-8 border border-stone-200/70 soft-shadow">
+                <div class="text-center mb-7">
+                    <h2 id="steps-title" class="text-xs font-semibold uppercase tracking-widest text-taupe-dark mb-1.5">
+                        Simple &amp; Rapide
+                    </h2>
+                    <p class="font-serif text-2xl font-medium text-charcoal">
+                        Comment commander ?
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="flex sm:flex-col items-start sm:items-center sm:text-center gap-4">
+                        <div class="shrink-0 w-10 h-10 rounded-full bg-charcoal text-cream font-semibold text-sm flex items-center justify-center">
+                            1
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-sm text-charcoal mb-1">Votre idée ou logo</h3>
+                            <p class="text-stone-500 text-xs leading-relaxed">
+                                Choisissez votre modèle ou envoyez-nous votre idée / logo en message privé.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex sm:flex-col items-start sm:items-center sm:text-center gap-4">
+                        <div class="shrink-0 w-10 h-10 rounded-full bg-taupe text-white font-semibold text-sm flex items-center justify-center">
+                            2
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-sm text-charcoal mb-1">Maquette &amp; Couleurs</h3>
+                            <p class="text-stone-500 text-xs leading-relaxed">
+                                Nous validons ensemble la maquette 3D et le choix des couleurs.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex sm:flex-col items-start sm:items-center sm:text-center gap-4">
+                        <div class="shrink-0 w-10 h-10 rounded-full bg-taupe-light text-taupe-dark font-semibold text-sm flex items-center justify-center">
+                            3
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-sm text-charcoal mb-1">Impression &amp; Remise</h3>
+                            <p class="text-stone-500 text-xs leading-relaxed">
+                                Impression 3D sur mesure dans notre atelier, puis livraison ou remise en main propre.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Formulaire rapide de demande de devis / pré-commande -->
+        <section id="commander" class="py-6" aria-labelledby="order-title">
+            <div class="bg-charcoal text-cream rounded-[2rem] p-6 sm:p-8 soft-shadow">
+                <div class="text-center mb-6">
+                    <h2 id="order-title" class="font-serif text-2xl sm:text-3xl font-medium mb-2">
+                        Demande de devis rapide
+                    </h2>
+                    <p class="text-stone-300 text-xs sm:text-sm max-w-md mx-auto">
+                        Remplissez ces infos pour générer un message prêt à être envoyé sur notre Instagram <span class="text-taupe-light font-medium">@bionic.3d.desing</span>.
+                    </p>
+                </div>
+
+                <form id="dm-form" class="space-y-4 max-w-lg mx-auto">
+                    <div>
+                        <label for="project-type" class="block text-xs font-medium text-stone-300 mb-1.5">Type de projet</label>
+                        <select id="project-type" required
+                                class="w-full px-4 py-3 rounded-xl bg-stone-800 border border-stone-700 text-cream text-sm focus:outline-none focus:ring-2 focus:ring-taupe transition">
+                            <option value="Cadre de naissance 3D">Cadre de naissance 3D</option>
+                            <option value="Porte-clés personnalisés">Porte-clés personnalisés</option>
+                            <option value="Support / Goodies pro">Support / Goodies pro (porte-cartes, présentoir...)</option>
+                            <option value="Autre création 3D">Autre création 3D sur mesure</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="client-name" class="block text-xs font-medium text-stone-300 mb-1.5">Votre nom / Entreprise</label>
+                        <input type="text" id="client-name" required placeholder="Ex : Marie, Épicerie Cakir..."
+                               class="w-full px-4 py-3 rounded-xl bg-stone-800 border border-stone-700 text-cream placeholder:text-stone-500 text-sm focus:outline-none focus:ring-2 focus:ring-taupe transition">
+                    </div>
+
+                    <div>
+                        <label for="project-details" class="block text-xs font-medium text-stone-300 mb-1.5">Détails / Texte à personnaliser</label>
+                        <textarea id="project-details" rows="3" required placeholder="Ex : Prénom, date/heure/poids/taille, couleurs souhaitées, quantité..."
+                                  class="w-full px-4 py-3 rounded-xl bg-stone-800 border border-stone-700 text-cream placeholder:text-stone-500 text-sm focus:outline-none focus:ring-2 focus:ring-taupe transition resize-none"></textarea>
+                    </div>
+
+                    <button type="submit"
+                            class="w-full py-3.5 px-6 rounded-xl bg-taupe hover:bg-taupe-dark text-white font-medium text-sm transition active:scale-[0.99] flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        Préparer mon message Instagram
+                    </button>
+                </form>
+
+                <!-- Zone de résultat généré (masquée par défaut) -->
+                <div id="result-box" class="hidden mt-6 max-w-lg mx-auto bg-stone-800/90 border border-taupe/40 rounded-2xl p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-taupe-light uppercase tracking-wider">Votre message prêt</span>
+                        <span id="copy-feedback" class="hidden text-[11px] text-emerald-400 font-medium">Copié !</span>
+                    </div>
+                    <pre id="generated-message" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-stone-200 bg-stone-900/70 rounded-xl p-3 mb-4 leading-relaxed"></pre>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <button type="button" id="copy-btn"
+                                class="flex-1 py-2.5 px-4 rounded-xl bg-white text-charcoal font-medium text-xs sm:text-sm hover:bg-stone-200 transition flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copier le message
+                        </button>
+                        <a href="https://www.instagram.com/bionic.3d.desing?dmpr=ZXJqeHFoemxxbHR1" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 py-2.5 px-4 rounded-xl bg-taupe text-white font-medium text-xs sm:text-sm hover:bg-taupe-dark transition flex items-center justify-center gap-1.5">
+                            Ouvrir Instagram DM
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Pied de page -->
+        <footer class="pt-10 text-center">
+            <a href="https://www.instagram.com/bionic.3d.desing?dmpr=ZXJqeHFoemxxbHR1" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 text-sm font-medium text-charcoal hover:text-taupe-dark transition mb-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                @bionic.3d.desing
+            </a>
+            <p class="text-xs text-stone-500">
+                Imprimé en 3D sur mesure
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- Import instantané des photos locales pour prévisualisation ---
+        document.querySelectorAll('.photo-upload-input').forEach(input => {
+            input.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const targetImgId = input.getAttribute('data-target');
+                const fallbackId = input.getAttribute('data-fallback');
+                const imgEl = document.getElementById(targetImgId);
+                const fallbackEl = document.getElementById(fallbackId);
+
+                const objectUrl = URL.createObjectURL(file);
+                imgEl.src = objectUrl;
+                imgEl.classList.remove('hidden');
+                if (fallbackEl) {
+                    fallbackEl.classList.add('hidden');
+                }
+            });
+        });
+
+        // --- Filtrage de la galerie ---
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const filter = button.getAttribute('data-filter');
+
+                // Mise à jour du style des boutons
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('bg-charcoal', 'text-cream', 'active');
+                    btn.classList.add('bg-white', 'text-stone-600', 'border', 'border-stone-200');
+                });
+                button.classList.remove('bg-white', 'text-stone-600', 'border', 'border-stone-200');
+                button.classList.add('bg-charcoal', 'text-cream', 'active');
+
+                // Affichage / masquage des éléments
+                galleryItems.forEach(item => {
+                    const category = item.getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        item.classList.remove('hidden-item');
+                    } else {
+                        item.classList.add('hidden-item');
+                    }
+                });
+            });
+        });
+
+        // --- Générateur de message Instagram ---
+        const form = document.getElementById('dm-form');
+        const resultBox = document.getElementById('result-box');
+        const generatedMessage = document.getElementById('generated-message');
+        const copyBtn = document.getElementById('copy-btn');
+        const copyFeedback = document.getElementById('copy-feedback');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const type = document.getElementById('project-type').value;
+            const name = document.getElementById('client-name').value.trim();
+            const details = document.getElementById('project-details').value.trim();
+
+            const message = `Bonjour Bionic 3D Design ! 👋\n\nJe souhaite faire une demande pour : ${type}\nNom / Entreprise : ${name}\nDétails : ${details}\n\nMerci d'avance !`;
+
+            generatedMessage.textContent = message;
+            resultBox.classList.remove('hidden');
+            copyFeedback.classList.add('hidden');
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // Copie compatible iframe (document.execCommand)
+        copyBtn.addEventListener('click', () => {
+            const textArea = document.createElement('textarea');
+            textArea.value = generatedMessage.textContent;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                copyFeedback.classList.remove('hidden');
+                setTimeout(() => {
+                    copyFeedback.classList.add('hidden');
+                }, 2500);
+            } catch (err) {
+                console.error('Erreur lors de la copie :', err);
+            }
+            document.body.removeChild(textArea);
+        });
+    </script>
+</body>
+</html>
